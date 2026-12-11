@@ -7,7 +7,9 @@ import {
   FaGithub,
   FaLinkedin,
   FaPaperPlane,
+  FaDownload,
 } from "react-icons/fa";
+import resume from "../assets/shawon_resume.pdf";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -149,6 +151,14 @@ const Contact = () => {
                 freelance projects, full-time roles, and collaborations on full
                 stack & AI-powered web applications.
               </p>
+              <a
+                href={resume}
+                download="Md-Shawon-Sikdar-Resume.pdf"
+                className="mt-4 inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
+              >
+                <FaDownload />
+                Download Resume
+              </a>
             </div>
           </SectionReveal>
         </div>

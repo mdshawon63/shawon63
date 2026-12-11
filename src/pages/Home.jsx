@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
 import profile from "../assets/profile.jpg";
+import resume from "../assets/shawon_resume.pdf";
 import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import SectionReveal from "../components/SectionReveal";
@@ -131,9 +132,13 @@ const Home = () => {
               >
                 View Projects <FaArrowRight className="text-sm" />
               </Link>
-
-             
-             
+              <a
+                href={resume}
+                download="Md-Shawon-Sikdar-Resume.pdf"
+                className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
+              >
+                <FaDownload /> Download Resume
+              </a>
             </div>
 
             <div className="flex gap-4 justify-center md:justify-start text-xl">
