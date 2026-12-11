@@ -132,13 +132,23 @@ const Home = () => {
               >
                 View Projects <FaArrowRight className="text-sm" />
               </Link>
-              <a
-                href={resume}
-                download="Md-Shawon-Sikdar-Resume.pdf"
-                className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
-              >
-                <FaDownload /> Download Resume
-              </a>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
+                >
+                  View Resume
+                </a>
+                <a
+                  href={resume}
+                  download="Md-Shawon-Sikdar-Resume.pdf"
+                  className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
+                >
+                  <FaDownload /> Download Resume
+                </a>
+              </div>
             </div>
 
             <div className="flex gap-4 justify-center md:justify-start text-xl">

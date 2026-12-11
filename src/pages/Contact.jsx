@@ -151,14 +151,24 @@ const Contact = () => {
                 freelance projects, full-time roles, and collaborations on full
                 stack & AI-powered web applications.
               </p>
-              <a
-                href={resume}
-                download="Md-Shawon-Sikdar-Resume.pdf"
-                className="mt-4 inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
-              >
-                <FaDownload />
-                Download Resume
-              </a>
+              <div className="mt-4 flex flex-wrap gap-4">
+                <a
+                  href={resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
+                >
+                  View Resume
+                </a>
+                <a
+                  href={resume}
+                  download="Md-Shawon-Sikdar-Resume.pdf"
+                  className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
+                >
+                  <FaDownload />
+                  Download Resume
+                </a>
+              </div>
             </div>
           </SectionReveal>
         </div>
