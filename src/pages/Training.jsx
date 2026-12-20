@@ -125,7 +125,7 @@ const Training = () => {
       <SectionReveal delay={0.3}>
         <div className="mt-16 text-center">
           <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            📚 I believe in continuous learning. My journey doesn't stop here —
+            I believe in continuous learning. My journey doesn't stop here —
             I'm always exploring new technologies, especially in{" "}
             <span className="text-indigo-400 font-medium">
               AI and full stack development

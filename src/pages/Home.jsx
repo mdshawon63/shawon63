@@ -11,10 +11,15 @@ import {
   FaUser,
   FaCode,
   FaGraduationCap,
+  FaPalette,
+  FaServer,
+  FaDatabase,
+  FaRobot,
+  FaTools,
 } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
 import profile from "../assets/profile.jpg";
-import resume from "../assets/shawon_resume.pdf";
+import resume from "../assets/Shawon_Sikdar_Resume.pdf";
 import { projects } from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import SectionReveal from "../components/SectionReveal";
@@ -22,41 +27,54 @@ import SectionReveal from "../components/SectionReveal";
 /* ================= SKILLS DATA ================= */
 const skillCategories = [
   {
-    title: "Frontend",
-    icon: "🎨",
+    title: "Backend",
+    icon: <FaServer />,
     skills: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "REST API",
+      "JWT",
+      "Token Authentication",
+    ],
+  },
+  {
+    title: "Frontend",
+    icon: <FaPalette />,
+    skills: [
+      "React JS",
+      "JavaScript",
       "HTML5",
       "CSS3",
-      "JavaScript",
-      "React.js",
       "Tailwind CSS",
       "Bootstrap",
     ],
   },
   {
-    title: "Backend",
-    icon: "⚙️",
-    skills: ["Python", "Django", "REST API", "JWT Authentication"],
-  },
-  {
     title: "Database",
-    icon: "🗄️",
-    skills: ["PostgreSQL", "MySQL"],
-  },
-  {
-    title: "AI & Automation",
-    icon: "🤖",
-    skills: [
-      "AI Integration",
-      "Prompt Engineering",
-      "AI Tools",
-      "Automation Workflows",
-    ],
+    icon: <FaDatabase />,
+    skills: ["PostgreSQL", "SQL", "MySQL", "MariaDB"],
   },
   {
     title: "Tools",
-    icon: "🛠️",
-    skills: ["Git", "GitHub", "Postman", "VS Code"],
+    icon: <FaTools />,
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "Antigravity IDE",
+    ],
+  },
+  {
+    title: "AI & Automation",
+    icon: <FaRobot />,
+    skills: ["AI Tools", "AI Integration", "Prompt Engineering", "Automation Workflows"],
+  },
+  {
+    title: "Others",
+    icon: <FaTools />,
+    skills: ["Vercel", "Render", "Neon", "API Documentation"],
   },
 ];
 
@@ -90,7 +108,7 @@ const Home = () => {
             transition={{ duration: 0.7 }}
             className="order-2 md:order-1 text-center md:text-left"
           >
-            <p className="text-indigo-400 font-medium mb-2">👋 Hello, I'm</p>
+            <p className="text-indigo-400 font-medium mb-2">Hello, I'm</p>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
               Md Shawon <span className="text-indigo-400">Sikdar</span>

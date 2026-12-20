@@ -1,7 +1,6 @@
 import SectionReveal from "../components/SectionReveal";
 import ProjectCard from "../components/ProjectCard";
 import { projects } from "../data/projects";
-import { motion } from "framer-motion";
 
 const Projects = () => {
   return (
@@ -24,27 +23,6 @@ const Projects = () => {
         ))}
       </div>
 
-      {/* Coming soon */}
-      <SectionReveal delay={0.2}>
-        <div className="mt-16 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/40 rounded-2xl p-8 text-center">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="text-5xl mb-4"
-          >
-            🚀
-          </motion.div>
-          <h3 className="text-2xl font-semibold text-indigo-400 mb-3">
-            More Projects Coming Soon
-          </h3>
-          <p className="text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            I'm continuously building new projects to sharpen my skills. New
-            full stack and AI-powered applications will be added here soon.
-            Stay tuned!
-          </p>
-        </div>
-      </SectionReveal>
     </section>
   );
 };

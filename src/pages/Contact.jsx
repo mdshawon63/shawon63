@@ -8,8 +8,10 @@ import {
   FaLinkedin,
   FaPaperPlane,
   FaDownload,
+  FaBriefcase,
+  FaCheckCircle,
 } from "react-icons/fa";
-import resume from "../assets/shawon_resume.pdf";
+import resume from "../assets/Shawon_Sikdar_Resume.pdf";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -147,7 +149,8 @@ const Contact = () => {
           <SectionReveal direction="left" delay={0.25}>
             <div className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/40 rounded-2xl p-5">
               <p className="text-slate-300 leading-relaxed text-sm">
-                💼 <span className="text-white font-medium">Available for:</span>{" "}
+                <FaBriefcase className="inline mr-2 text-indigo-400" />
+                <span className="text-white font-medium">Available for:</span>{" "}
                 freelance projects, full-time roles, and collaborations on full
                 stack & AI-powered web applications.
               </p>
@@ -253,7 +256,8 @@ const Contact = () => {
 
             {submitted && (
               <p className="text-green-400 text-sm text-center">
-                ✅ Thanks! Your message has been received.
+                <FaCheckCircle className="inline mr-2" />
+                Thanks! Your message has been received.
               </p>
             )}
           </form>
