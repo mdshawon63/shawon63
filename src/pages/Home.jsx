@@ -39,6 +39,16 @@ const skillCategories = [
     ],
   },
   {
+    title: "Database",
+    icon: <FaDatabase />,
+    skills: ["PostgreSQL", "SQL", "MySQL", "MariaDB"],
+  },
+  {
+    title: "AI & Automation",
+    icon: <FaRobot />,
+    skills: ["AI Tools", "AI Integration", "Prompt Engineering", "Automation Workflows"],
+  },
+  {
     title: "Frontend",
     icon: <FaPalette />,
     skills: [
@@ -51,11 +61,6 @@ const skillCategories = [
     ],
   },
   {
-    title: "Database",
-    icon: <FaDatabase />,
-    skills: ["PostgreSQL", "SQL", "MySQL", "MariaDB"],
-  },
-  {
     title: "Tools",
     icon: <FaTools />,
     skills: [
@@ -65,11 +70,6 @@ const skillCategories = [
       "Postman",
       "Antigravity IDE",
     ],
-  },
-  {
-    title: "AI & Automation",
-    icon: <FaRobot />,
-    skills: ["AI Tools", "AI Integration", "Prompt Engineering", "Automation Workflows"],
   },
   {
     title: "Others",

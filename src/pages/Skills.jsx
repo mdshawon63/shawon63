@@ -18,6 +18,28 @@ const skillCategories = [
     ],
   },
   {
+    title: "Database",
+    icon: <FaDatabase />,
+    description: "Working with relational databases and queries.",
+    skills: [
+      { name: "PostgreSQL", level: 88 },
+      { name: "SQL", level: 86 },
+      { name: "MySQL", level: 82 },
+      { name: "MariaDB", level: 78 },
+    ],
+  },
+  {
+    title: "AI & Automation",
+    icon: <FaRobot />,
+    description: "Using AI tools to improve productivity and build smarter features.",
+    skills: [
+      { name: "AI Tools", level: 82 },
+      { name: "AI Integration", level: 80 },
+      { name: "Prompt Engineering", level: 82 },
+      { name: "Automation Workflows", level: 78 },
+    ],
+  },
+  {
     title: "Frontend Development",
     icon: <FaPalette />,
     description: "Building responsive and modern user interfaces.",
@@ -31,17 +53,6 @@ const skillCategories = [
     ],
   },
   {
-    title: "Database",
-    icon: <FaDatabase />,
-    description: "Working with relational databases and queries.",
-    skills: [
-      { name: "PostgreSQL", level: 88 },
-      { name: "SQL", level: 86 },
-      { name: "MySQL", level: 82 },
-      { name: "MariaDB", level: 78 },
-    ],
-  },
-  {
     title: "Tools & Workflow",
     icon: <FaTools />,
     description: "Daily tools I use to build, test, document, and ship projects.",
@@ -51,17 +62,6 @@ const skillCategories = [
       { name: "VS Code", level: 92 },
       { name: "Postman", level: 86 },
       { name: "Antigravity IDE", level: 80 },
-    ],
-  },
-  {
-    title: "AI & Automation",
-    icon: <FaRobot />,
-    description: "Using AI tools to improve productivity and build smarter features.",
-    skills: [
-      { name: "AI Tools", level: 82 },
-      { name: "AI Integration", level: 80 },
-      { name: "Prompt Engineering", level: 82 },
-      { name: "Automation Workflows", level: 78 },
     ],
   },
   {
