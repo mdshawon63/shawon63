@@ -54,7 +54,7 @@ const Contact = () => {
     {
       icon: <FaMapMarkerAlt />,
       label: "Location",
-      value: "Lalbagh ,Bangladesh",
+      value: "Lalbagh, Dhaka, Bangladesh",
       link: null,
     },
   ];

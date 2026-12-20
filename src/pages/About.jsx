@@ -116,7 +116,7 @@ const About = () => {
               <FaMapMarkerAlt className="text-indigo-400 mt-1" />
               <div>
                 <p className="text-slate-400 text-sm">Location</p>
-                <p className="text-white font-medium">Bangladesh</p>
+                <p className="text-white font-medium">Lalbagh, Dhaka, Bangladesh</p>
               </div>
             </div>
           </div>

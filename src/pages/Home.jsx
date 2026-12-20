@@ -414,7 +414,7 @@ const Home = () => {
                 <FaMapMarkerAlt className="text-indigo-400 text-xl" />
                 <div>
                   <p className="font-semibold text-white">Location</p>
-                  <p className="text-slate-400">Bangladesh</p>
+                  <p className="text-slate-400">Lalbagh, Dhaka, Bangladesh</p>
                 </div>
               </div>
             </div>
