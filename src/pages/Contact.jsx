@@ -73,7 +73,7 @@ const Contact = () => {
   ];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-16">
+    <section className="max-w-6xl mx-auto px-4 py-16 md:py-20">
       {/* Title */}
       <SectionReveal>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
@@ -85,7 +85,7 @@ const Contact = () => {
         </p>
       </SectionReveal>
 
-      <div className="grid md:grid-cols-2 gap-10">
+      <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
         {/* ============ LEFT — Contact Info ============ */}
         <div className="space-y-6">
           <SectionReveal direction="left">
@@ -98,7 +98,7 @@ const Contact = () => {
                 {contactInfo.map((info) => (
                   <div
                     key={info.label}
-                    className="flex items-center gap-4 bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-indigo-500/70 transition-all duration-300"
+                    className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-all duration-300 hover:border-indigo-500/70"
                   >
                     <div className="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400 text-xl">
                       {info.icon}
@@ -180,75 +180,100 @@ const Contact = () => {
         <SectionReveal direction="right">
           <form
             onSubmit={handleSubmit}
-            className="bg-slate-800 p-6 md:p-8 rounded-2xl border border-slate-700 space-y-5"
+            className="space-y-5 rounded-3xl border border-slate-700 bg-slate-800/80 p-6 shadow-xl shadow-black/10 sm:p-8"
           >
-            <h3 className="text-2xl font-semibold text-indigo-400 mb-2">
-              Send a Message
-            </h3>
+            <div className="mb-7">
+              <h3 className="text-2xl font-semibold text-white">
+                Send a Message
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                Tell me a little about what you need, and I’ll get back to you.
+              </p>
+            </div>
 
-            <div>
-              <label className="text-slate-400 text-sm mb-2 block">
-                Your Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                placeholder="John Doe"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-500 transition"
-              />
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  placeholder="John Doe"
+                  className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                >
+                  Your Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  placeholder="john@example.com"
+                  className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="text-slate-400 text-sm mb-2 block">
-                Your Email
-              </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                placeholder="john@example.com"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-500 transition"
-              />
-            </div>
-
-            <div>
-              <label className="text-slate-400 text-sm mb-2 block">
+              <label
+                htmlFor="contact-subject"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
                 Subject
               </label>
               <input
+                id="contact-subject"
                 type="text"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
                 required
                 placeholder="Project Inquiry"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-500 transition"
+                className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
 
             <div>
-              <label className="text-slate-400 text-sm mb-2 block">
+              <label
+                htmlFor="contact-message"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
                 Message
               </label>
               <textarea
+                id="contact-message"
                 rows="5"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
                 required
                 placeholder="Write your message here..."
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-500 transition resize-none"
-              ></textarea>
+                className="w-full resize-y rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+              />
             </div>
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white py-3 rounded-lg font-medium transition-all duration-300 hover:scale-[1.02]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/30"
             >
               <FaPaperPlane />
               {submitted ? "Message Sent!" : "Send Message"}

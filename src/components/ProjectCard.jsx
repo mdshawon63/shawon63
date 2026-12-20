@@ -10,6 +10,14 @@ const ProjectCard = ({ project, index = 0 }) => {
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="bg-slate-800 rounded-2xl p-6 border border-slate-700 hover:border-indigo-500 hover:shadow-lg hover:shadow-indigo-500/20 transition-all duration-300 group"
     >
+      {project.image && (
+        <img
+          src={project.image}
+          alt={`${project.title} project preview`}
+          className="block w-full aspect-video object-cover rounded-xl mb-5"
+          loading="lazy"
+        />
+      )}
       <h3 className="text-xl font-semibold text-indigo-400 mb-3 group-hover:text-indigo-300">
         {project.title}
       </h3>

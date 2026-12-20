@@ -374,17 +374,23 @@ const Home = () => {
       </section>
 
       {/* ================= CONTACT PREVIEW ================= */}
-      <section className="max-w-6xl mx-auto px-4 py-16">
+      <section className="max-w-6xl mx-auto px-4 py-16 md:py-20">
         <SectionReveal>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Contact <span className="text-indigo-400">Me</span>
-          </h2>
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Contact <span className="text-indigo-400">Me</span>
+            </h2>
+            <p className="mx-auto max-w-2xl text-slate-400 leading-relaxed">
+              Have a project in mind or want to work together? Send me a
+              message.
+            </p>
+          </div>
         </SectionReveal>
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <SectionReveal direction="left">
             <div className="space-y-5">
-              <div className="flex items-center gap-4 bg-slate-800 p-4 rounded-xl border border-slate-700">
+              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
                 <FaPhone className="text-indigo-400 text-xl" />
                 <div>
                   <p className="font-semibold text-white">Phone</p>
@@ -397,7 +403,7 @@ const Home = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 bg-slate-800 p-4 rounded-xl border border-slate-700">
+              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
                 <FaEnvelope className="text-indigo-400 text-xl" />
                 <div>
                   <p className="font-semibold text-white">Email</p>
@@ -410,7 +416,7 @@ const Home = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 bg-slate-800 p-4 rounded-xl border border-slate-700">
+              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
                 <FaMapMarkerAlt className="text-indigo-400 text-xl" />
                 <div>
                   <p className="font-semibold text-white">Location</p>
@@ -423,24 +429,72 @@ const Home = () => {
           <SectionReveal direction="right">
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="space-y-4 bg-slate-800 p-6 rounded-2xl border border-slate-700"
+              className="space-y-5 rounded-3xl border border-slate-700 bg-slate-800/80 p-6 shadow-xl shadow-black/10 sm:p-8"
             >
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-400"
-              />
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-400"
-              />
-              <textarea
-                rows="5"
-                placeholder="Your Message"
-                className="w-full bg-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-indigo-500 placeholder-slate-400"
-              ></textarea>
-              <button className="bg-indigo-500 hover:bg-indigo-600 w-full py-3 rounded-lg font-medium text-white transition-all duration-300 hover:scale-[1.02]">
+              <div className="mb-7">
+                <h3 className="text-2xl font-semibold text-white">
+                  Send a Message
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Share a few details and I’ll be in touch.
+                </p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="home-contact-name"
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="home-contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    placeholder="John Doe"
+                    className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="home-contact-email"
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                  >
+                    Your Email
+                  </label>
+                  <input
+                    id="home-contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    required
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  htmlFor="home-contact-message"
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="home-contact-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="How can I help?"
+                  className="w-full resize-y rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-indigo-500 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/30"
+              >
                 Send Message
               </button>
             </form>
