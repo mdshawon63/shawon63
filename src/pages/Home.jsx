@@ -6,7 +6,6 @@ import {
   FaArrowRight,
   FaPhone,
   FaEnvelope,
-  FaMapMarkerAlt,
   FaUser,
   FaCode,
   FaGraduationCap,
@@ -16,6 +15,7 @@ import {
   FaChartLine,
   FaRobot,
   FaTools,
+  FaWhatsapp,
 } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
 import profile from "../assets/profile.jpg";
@@ -439,130 +439,90 @@ const Home = () => {
 
       <section className="max-w-6xl mx-auto px-4 py-16 md:py-20">
         <SectionReveal>
-          <div className="mb-12 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Contact <span className="text-indigo-400">Me</span>
-            </h2>
-            <p className="mx-auto max-w-2xl text-slate-400 leading-relaxed">
-              Have a project in mind or want to work together? Send me a
-              message.
-            </p>
-          </div>
-        </SectionReveal>
-
-        <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-          <SectionReveal direction="left">
-            <div className="space-y-5">
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
-                <FaPhone className="text-indigo-400 text-xl" />
-                <div>
-                  <p className="font-semibold text-white">Phone</p>
-                  <a
-                    href="tel:01960122965"
-                    className="text-slate-400 hover:text-indigo-400 transition"
-                  >
-                    01960122965
-                  </a>
-                </div>
+          <div className="relative overflow-hidden rounded-[2rem] border border-indigo-400/20 bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950/60 p-7 sm:p-10 md:p-12">
+            <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl" />
+            <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+              <div>
+                <p className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">
+                  <span className="h-px w-8 bg-indigo-400" />
+                  Let’s connect
+                </p>
+                <h2 className="hero-display text-4xl font-extrabold text-white sm:text-5xl md:text-6xl">
+                  HAVE A GOOD
+                  <span className="block text-indigo-400">
+                    IDEA<span className="text-white">?</span>
+                  </span>
+                </h2>
+                <p className="mt-5 max-w-xl leading-relaxed text-slate-400">
+                  Have a project in mind or want to work together? Reach out
+                  directly and let’s talk.
+                </p>
+                <Link
+                  to="/contact"
+                  className="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-300 transition hover:text-white"
+                >
+                  More contact options <FaArrowRight className="text-sm" />
+                </Link>
               </div>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
-                <FaEnvelope className="text-indigo-400 text-xl" />
-                <div>
-                  <p className="font-semibold text-white">Email</p>
-                  <a
-                    href="mailto:shawonsikdar632@gmail.com"
-                    className="text-slate-400 hover:text-indigo-400 transition break-all"
-                  >
-                    shawonsikdar632@gmail.com
-                  </a>
-                </div>
-              </div>
+              <div className="space-y-3">
+                <a
+                  href="https://wa.me/8801960122965?text=Hi%20Shawon%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-5 transition hover:border-emerald-400/50 hover:bg-emerald-500/15"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-2xl text-emerald-400">
+                    <FaWhatsapp />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold text-white">
+                      Chat on WhatsApp
+                    </span>
+                    <span className="mt-1 block text-sm text-slate-400">
+                      01960122965
+                    </span>
+                  </span>
+                  <FaArrowRight className="shrink-0 text-emerald-400 transition-transform group-hover:translate-x-1" />
+                </a>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-colors hover:border-indigo-500/70">
-                <FaMapMarkerAlt className="text-indigo-400 text-xl" />
-                <div>
-                  <p className="font-semibold text-white">Location</p>
-                  <p className="text-slate-400">Lalbagh, Dhaka, Bangladesh</p>
-                </div>
+                <a
+                  href="mailto:shawonsikdar632@gmail.com"
+                  className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition hover:border-indigo-400/40"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-xl text-indigo-400">
+                    <FaEnvelope />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Email
+                    </span>
+                    <span className="mt-1 block break-all font-semibold text-slate-100">
+                      shawonsikdar632@gmail.com
+                    </span>
+                  </span>
+                </a>
+
+                <a
+                  href="tel:01960122965"
+                  className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 transition hover:border-indigo-400/40"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-xl text-indigo-400">
+                    <FaPhone />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Phone
+                    </span>
+                    <span className="mt-1 block font-semibold text-slate-100">
+                      01960122965
+                    </span>
+                  </span>
+                </a>
               </div>
             </div>
-          </SectionReveal>
-
-          <SectionReveal direction="right">
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="space-y-5 rounded-3xl border border-slate-700 bg-slate-800/80 p-6 shadow-xl shadow-black/10 sm:p-8"
-            >
-              <div className="mb-7">
-                <h3 className="text-2xl font-semibold text-white">
-                  Send a Message
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  Share a few details and I’ll be in touch.
-                </p>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="home-contact-name"
-                    className="mb-2 block text-sm font-medium text-slate-300"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    id="home-contact-name"
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder="John Doe"
-                    className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="home-contact-email"
-                    className="mb-2 block text-sm font-medium text-slate-300"
-                  >
-                    Your Email
-                  </label>
-                  <input
-                    id="home-contact-email"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
-                  />
-                </div>
-              </div>
-              <div>
-                <label
-                  htmlFor="home-contact-message"
-                  className="mb-2 block text-sm font-medium text-slate-300"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="home-contact-message"
-                  name="message"
-                  rows="5"
-                  required
-                  placeholder="How can I help?"
-                  className="w-full resize-y rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full rounded-xl bg-indigo-500 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/30"
-              >
-                Send Message
-              </button>
-            </form>
-          </SectionReveal>
-        </div>
+          </div>
+        </SectionReveal>
       </section>
     </div>
   );
