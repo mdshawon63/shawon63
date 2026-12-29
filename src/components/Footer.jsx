@@ -27,7 +27,6 @@ const Footer = () => {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 py-8 mt-10">
       <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Copyright */}
         <p className="text-slate-400 text-sm text-center md:text-left">
           © {new Date().getFullYear()}{" "}
           <span className="text-indigo-400 font-semibold">
@@ -36,7 +35,6 @@ const Footer = () => {
           . All rights reserved.
         </p>
 
-        {/* Social icons */}
         <div className="flex items-center gap-4">
           {socials.map((s) => (
             <a

@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Education from "./pages/Education";
 import Skills from "./pages/Skills";
 import Projects from "./pages/Projects";
 import Training from "./pages/Training";
@@ -52,6 +53,14 @@ function App() {
               element={
                 <PageWrapper>
                   <Skills />
+                </PageWrapper>
+              }
+            />
+            <Route
+              path="/education"
+              element={
+                <PageWrapper>
+                  <Education />
                 </PageWrapper>
               }
             />

@@ -1,13 +1,13 @@
-# Md Shawon Sikdar — Portfolio
+# Md Shawon Sikdar | Developer Portfolio
 
-A personal portfolio built with React and Vite to showcase my skills, projects, training, and contact information.
+A responsive portfolio for Md Shawon Sikdar, built with React and Vite. It highlights selected projects, development skills, training, and contact information with a dark editorial visual style.
 
 ## Features
 
-- Responsive portfolio pages for Home, About, Skills, Projects, Training, and Contact
+- Responsive pages for Home, About, Education, Skills, Projects, Training, and Contact
 - Project cards with screenshots, technology tags, GitHub links, and optional live links
 - Animated page transitions and section reveals
-- Resume viewing and download links
+- View-only resume links that open the PDF in a new browser tab
 
 ## Tech stack
 
@@ -16,6 +16,7 @@ A personal portfolio built with React and Vite to showcase my skills, projects, 
 - React Router
 - Framer Motion
 - React Icons
+- React Type Animation
 
 ## Getting started
 
@@ -40,3 +41,7 @@ Open the local URL printed by Vite.
 ## Updating projects
 
 Edit the project entries in `src/data/projects.js`. Add project screenshots to `src/assets/`, import them in that data file, and set each entry's `image` property. The `link` property is optional for projects without a live deployment.
+
+## Resume
+
+Replace `src/assets/Shawon_Resume.pdf` to update the resume. The portfolio opens it in a new tab; it does not provide a download button.

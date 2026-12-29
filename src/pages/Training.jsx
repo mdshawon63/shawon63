@@ -1,7 +1,6 @@
 import SectionReveal from "../components/SectionReveal";
 import { FaBook, FaGraduationCap, FaCalendarAlt, FaCode } from "react-icons/fa";
 
-/* ================= TRAINING DATA ================= */
 const trainings = [
   {
     title: "Full Stack Web Development",
@@ -37,7 +36,6 @@ const trainings = [
 const Training = () => {
   return (
     <section className="max-w-5xl mx-auto px-4 py-16">
-      {/* Title */}
       <SectionReveal>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
           My <span className="text-indigo-400">Training</span>
@@ -48,23 +46,18 @@ const Training = () => {
         </p>
       </SectionReveal>
 
-      {/* Timeline */}
       <div className="relative">
-        {/* Vertical line */}
         <div className="hidden md:block absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-500 via-purple-500 to-transparent"></div>
 
         <div className="space-y-10">
           {trainings.map((t, i) => (
             <SectionReveal key={t.title} delay={i * 0.15}>
               <div className="relative md:pl-20">
-                {/* Timeline dot */}
                 <div className="hidden md:flex absolute left-0 top-0 w-12 h-12 rounded-full bg-slate-900 border-2 border-indigo-500 items-center justify-center text-indigo-400 text-xl">
                   {t.icon}
                 </div>
 
-                {/* Card */}
                 <div className="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 hover:border-indigo-500/70 transition-all duration-300">
-                  {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                     <div>
                       <h3 className="text-xl md:text-2xl font-semibold text-indigo-400">
@@ -93,12 +86,10 @@ const Training = () => {
                     </div>
                   </div>
 
-                  {/* Details */}
                   <p className="text-slate-300 leading-relaxed mb-5">
                     {t.details}
                   </p>
 
-                  {/* Skills gained */}
                   <div>
                     <p className="text-slate-400 text-sm mb-3 font-medium">
                       Skills Gained:
@@ -121,7 +112,6 @@ const Training = () => {
         </div>
       </div>
 
-      {/* Bottom message */}
       <SectionReveal delay={0.3}>
         <div className="mt-16 text-center">
           <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">

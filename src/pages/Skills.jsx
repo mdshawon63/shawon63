@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
 import SectionReveal from "../components/SectionReveal";
-import { FaPalette, FaServer, FaDatabase, FaTools, FaRobot } from "react-icons/fa";
+import {
+  FaPalette,
+  FaServer,
+  FaDatabase,
+  FaTools,
+  FaRobot,
+  FaChartLine,
+} from "react-icons/fa";
 
-/* ================= FULL SKILLS DATA ================= */
 const skillCategories = [
   {
     title: "Backend Development",
@@ -26,6 +32,15 @@ const skillCategories = [
       { name: "SQL", level: 86 },
       { name: "MySQL", level: 82 },
       { name: "MariaDB", level: 78 },
+    ],
+  },
+  {
+    title: "Data Analysis",
+    icon: <FaChartLine />,
+    description: "Working with Python libraries for data processing and analysis.",
+    skills: [
+      { name: "NumPy", level: 75 },
+      { name: "Pandas", level: 75 },
     ],
   },
   {
@@ -80,7 +95,6 @@ const skillCategories = [
 const Skills = () => {
   return (
     <section className="max-w-6xl mx-auto px-4 py-16">
-      {/* Page title */}
       <SectionReveal>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
           My <span className="text-indigo-400">Skills</span>
@@ -91,12 +105,10 @@ const Skills = () => {
         </p>
       </SectionReveal>
 
-      {/* Skill categories */}
       <div className="space-y-10">
         {skillCategories.map((cat, i) => (
           <SectionReveal key={cat.title} delay={i * 0.1}>
             <div className="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 hover:border-indigo-500/70 transition-all duration-300">
-              {/* Category header */}
               <div className="flex items-start gap-4 mb-6">
                 <span className="text-4xl text-indigo-400">{cat.icon}</span>
                 <div>
@@ -109,7 +121,6 @@ const Skills = () => {
                 </div>
               </div>
 
-              {/* Skill bars */}
               <div className="grid md:grid-cols-2 gap-x-8 gap-y-5">
                 {cat.skills.map((skill) => (
                   <div key={skill.name}>
@@ -138,7 +149,6 @@ const Skills = () => {
         ))}
       </div>
 
-      {/* AI highlight card */}
       <SectionReveal delay={0.2}>
         <div className="mt-14 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/40 rounded-2xl p-6 md:p-8">
           <div className="flex items-center gap-3 mb-4">
@@ -157,7 +167,6 @@ const Skills = () => {
         </div>
       </SectionReveal>
 
-      {/* Bottom note */}
       <SectionReveal delay={0.3}>
         <p className="text-center text-slate-500 text-sm mt-10">
           Always learning. Always building.

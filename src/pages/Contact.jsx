@@ -7,11 +7,16 @@ import {
   FaGithub,
   FaLinkedin,
   FaPaperPlane,
-  FaDownload,
   FaBriefcase,
   FaCheckCircle,
+  FaArrowRight,
+  FaWhatsapp,
 } from "react-icons/fa";
-import resume from "../assets/Shawon_Sikdar_Resume.pdf";
+import resume from "../assets/Shawon_Resume.pdf";
+
+const whatsappUrl = `https://wa.me/8801960122965?text=${encodeURIComponent(
+  "Hi Shawon, I saw your portfolio and would like to talk about a project."
+)}`;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -31,7 +36,6 @@ const Contact = () => {
     e.preventDefault();
     setSubmitted(true);
 
-    // Reset after 3 seconds
     setTimeout(() => {
       setFormData({ name: "", email: "", subject: "", message: "" });
       setSubmitted(false);
@@ -73,70 +77,101 @@ const Contact = () => {
   ];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-16 md:py-20">
-      {/* Title */}
+    <section className="relative mx-auto max-w-6xl overflow-hidden px-4 py-16 md:py-24">
       <SectionReveal>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          Contact <span className="text-indigo-400">Me</span>
-        </h2>
-        <p className="text-slate-400 text-center max-w-2xl mx-auto mb-14">
-          Have a project in mind or just want to say hi? Feel free to reach
-          out — I'll get back to you as soon as possible.
-        </p>
+        <div className="mb-12 max-w-4xl md:mb-16">
+          <p className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">
+            <span className="h-px w-8 bg-indigo-400" />
+            Let’s connect
+          </p>
+          <h1 className="hero-display text-4xl font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            HAVE A GOOD
+            <span className="block text-indigo-400">IDEA<span className="text-white">?</span></span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
+            Have a project in mind or just want to say hi? Tell me what you’re
+            working on and let’s make something useful together.
+          </p>
+        </div>
       </SectionReveal>
 
       <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-        {/* ============ LEFT — Contact Info ============ */}
-        <div className="space-y-6">
+        <div className="space-y-7">
           <SectionReveal direction="left">
-            <div>
-              <h3 className="text-2xl font-semibold text-indigo-400 mb-6">
-                Get in Touch
-              </h3>
+            <div className="space-y-4">
+              <h2 className="mb-5 text-2xl font-bold text-white">
+                Contact details
+              </h2>
 
-              <div className="space-y-4">
-                {contactInfo.map((info) => (
-                  <div
-                    key={info.label}
-                    className="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-800/80 p-5 transition-all duration-300 hover:border-indigo-500/70"
-                  >
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400 text-xl">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="text-slate-400 text-sm">{info.label}</p>
-                      {info.link ? (
-                        <a
-                          href={info.link}
-                          className="text-white font-medium hover:text-indigo-400 transition break-all"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-white font-medium">{info.value}</p>
-                      )}
-                    </div>
+              {contactInfo.map((info) => (
+                <div
+                  key={info.label}
+                  className="group flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-300 hover:border-indigo-400/40 hover:bg-white/[0.045] sm:p-5"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-xl text-indigo-400 transition-colors group-hover:bg-indigo-500/25">
+                    {info.icon}
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {info.label}
+                    </p>
+                    {info.link ? (
+                      <a
+                        href={info.link}
+                        className="mt-1 block break-all font-semibold text-slate-100 transition hover:text-indigo-300"
+                      >
+                        {info.value}
+                      </a>
+                    ) : (
+                      <p className="mt-1 font-semibold text-slate-100">
+                        {info.value}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </SectionReveal>
 
-          {/* Socials */}
+          <SectionReveal direction="left" delay={0.1}>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-emerald-400/20 bg-gradient-to-r from-emerald-500/10 to-emerald-500/[0.03] p-5 transition hover:border-emerald-400/40 hover:from-emerald-500/15"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-2xl text-emerald-400">
+                <FaWhatsapp />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold text-white">
+                  Chat on WhatsApp
+                </span>
+                <span className="mt-1 block text-sm text-slate-400">
+                  01960122965
+                </span>
+              </span>
+              <FaArrowRight className="shrink-0 text-emerald-400 transition-transform group-hover:translate-x-1" />
+            </a>
+          </SectionReveal>
+
           <SectionReveal direction="left" delay={0.15}>
-            <div>
-              <h3 className="text-xl font-semibold text-indigo-400 mb-4">
-                Follow Me
-              </h3>
-              <div className="flex gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
+              <div>
+                <h3 className="font-bold text-white">Around the web</h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  Find me on these platforms
+                </p>
+              </div>
+              <div className="flex gap-3">
                 {socials.map((s) => (
                   <a
                     key={s.label}
                     href={s.link}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-12 h-12 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 text-xl hover:bg-indigo-500 hover:text-white transition-all duration-300 hover:scale-110"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-slate-800 text-lg text-slate-300 transition hover:border-indigo-400/50 hover:bg-indigo-500 hover:text-white"
                   >
                     {s.icon}
                   </a>
@@ -145,48 +180,43 @@ const Contact = () => {
             </div>
           </SectionReveal>
 
-          {/* Availability box */}
           <SectionReveal direction="left" delay={0.25}>
-            <div className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/40 rounded-2xl p-5">
-              <p className="text-slate-300 leading-relaxed text-sm">
-                <FaBriefcase className="inline mr-2 text-indigo-400" />
-                <span className="text-white font-medium">Available for:</span>{" "}
-                freelance projects, full-time roles, and collaborations on full
-                stack & AI-powered web applications.
+            <div className="rounded-2xl border border-indigo-400/20 bg-gradient-to-br from-indigo-500/10 via-indigo-500/[0.04] to-transparent p-5 sm:p-6">
+              <p className="flex items-center gap-2 text-sm font-bold text-indigo-300">
+                <FaBriefcase />
+                Open to opportunities
               </p>
-              <div className="mt-4 flex flex-wrap gap-4">
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                Freelance projects, full-time roles, and collaborations on
+                full-stack web applications.
+              </p>
+              <div className="mt-5">
                 <a
                   href={resume}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-indigo-300"
                 >
-                  View Resume
-                </a>
-                <a
-                  href={resume}
-                  download="Md-Shawon-Sikdar-Resume.pdf"
-                  className="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-medium transition"
-                >
-                  <FaDownload />
-                  Download Resume
+                  View Resume <FaArrowRight className="text-xs" />
                 </a>
               </div>
             </div>
           </SectionReveal>
         </div>
 
-        {/* ============ RIGHT — Contact Form ============ */}
         <SectionReveal direction="right">
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-3xl border border-slate-700 bg-slate-800/80 p-6 shadow-xl shadow-black/10 sm:p-8"
+            className="relative space-y-5 overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-slate-800/95 to-slate-900 p-6 shadow-2xl shadow-black/20 sm:p-8 lg:p-10"
           >
-            <div className="mb-7">
-              <h3 className="text-2xl font-semibold text-white">
+            <div className="mb-8">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-indigo-400">
+                Start a conversation
+              </p>
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">
                 Send a Message
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
                 Tell me a little about what you need, and I’ll get back to you.
               </p>
             </div>
@@ -195,7 +225,7 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-2 block text-sm font-medium text-slate-300"
+                  className="mb-2 block text-sm font-semibold text-slate-300"
                 >
                   Your Name
                 </label>
@@ -208,14 +238,14 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="John Doe"
-                  className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                  className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-2 block text-sm font-medium text-slate-300"
+                  className="mb-2 block text-sm font-semibold text-slate-300"
                 >
                   Your Email
                 </label>
@@ -228,7 +258,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="john@example.com"
-                  className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                  className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
                 />
               </div>
             </div>
@@ -236,7 +266,7 @@ const Contact = () => {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="mb-2 block text-sm font-medium text-slate-300"
+                className="mb-2 block text-sm font-semibold text-slate-300"
               >
                 Subject
               </label>
@@ -248,14 +278,14 @@ const Contact = () => {
                 onChange={handleChange}
                 required
                 placeholder="Project Inquiry"
-                className="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-2 block text-sm font-medium text-slate-300"
+                className="mb-2 block text-sm font-semibold text-slate-300"
               >
                 Message
               </label>
@@ -267,13 +297,13 @@ const Contact = () => {
                 onChange={handleChange}
                 required
                 placeholder="Write your message here..."
-                className="w-full resize-y rounded-xl border border-slate-600 bg-slate-900/70 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                className="w-full resize-y rounded-xl border border-white/10 bg-slate-900/80 px-4 py-3.5 text-white placeholder-slate-500 transition focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
               />
             </div>
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-3.5 font-semibold text-white transition-colors duration-300 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/30"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-400/30"
             >
               <FaPaperPlane />
               {submitted ? "Message Sent!" : "Send Message"}

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   FaGithub,
   FaLinkedin,
-  FaDownload,
   FaArrowRight,
   FaPhone,
   FaEnvelope,
@@ -14,17 +13,18 @@ import {
   FaPalette,
   FaServer,
   FaDatabase,
+  FaChartLine,
   FaRobot,
   FaTools,
 } from "react-icons/fa";
 import { TypeAnimation } from "react-type-animation";
 import profile from "../assets/profile.jpg";
-import resume from "../assets/Shawon_Sikdar_Resume.pdf";
+import resume from "../assets/Shawon_Resume.pdf";
 import { projects } from "../data/projects";
+import { education } from "../data/education";
 import ProjectCard from "../components/ProjectCard";
 import SectionReveal from "../components/SectionReveal";
 
-/* ================= SKILLS DATA ================= */
 const skillCategories = [
   {
     title: "Backend",
@@ -42,6 +42,11 @@ const skillCategories = [
     title: "Database",
     icon: <FaDatabase />,
     skills: ["PostgreSQL", "SQL", "MySQL", "MariaDB"],
+  },
+  {
+    title: "Data Analysis",
+    icon: <FaChartLine />,
+    skills: ["NumPy", "Pandas"],
   },
   {
     title: "AI & Automation",
@@ -78,7 +83,6 @@ const skillCategories = [
   },
 ];
 
-/* ================= TRAINING DATA ================= */
 const trainings = [
   {
     title: "Full Stack Web Development",
@@ -99,23 +103,27 @@ const trainings = [
 const Home = () => {
   return (
     <div>
-      {/* ================= HERO ================= */}
-      <section className="min-h-[85vh] flex items-center justify-center px-4 py-10">
-        <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+      <section className="hero-shell min-h-[calc(100vh-5rem)] flex items-center px-4 py-16 md:py-20">
+        <div className="max-w-6xl w-full mx-auto grid md:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             className="order-2 md:order-1 text-center md:text-left"
           >
-            <p className="text-indigo-400 font-medium mb-2">Hello, I'm</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-300 mb-7">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
+              Available for opportunities
+            </p>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-              Md Shawon <span className="text-indigo-400">Sikdar</span>
+            <h1 className="hero-display text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem] font-black mb-7">
+              MD SHAWON
+              <span className="block text-indigo-400">
+                SIKDAR<span className="text-white">.</span>
+              </span>
             </h1>
 
-            <h2 className="text-xl md:text-2xl font-semibold text-slate-200 mb-6 h-[2.5rem] md:h-[3rem]">
-              <span className="text-slate-400">I'm a </span>
+            <h2 className="text-lg md:text-xl font-semibold text-slate-200 mb-5 min-h-8">
               <TypeAnimation
                 sequence={[
                   "Full Stack Developer",
@@ -135,38 +143,26 @@ const Home = () => {
             </h2>
 
             <p className="text-slate-400 mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">
-              I specialize in building modern, scalable, and secure full stack
-              web applications using React.js, Python, Django, and Tailwind
-              CSS. I design and consume REST APIs, implement JWT-based
-              authentication, and work with databases like PostgreSQL and
-              MySQL. I'm also passionate about integrating AI into real-world
-              web applications.
+              I build thoughtful, reliable web applications from the interface
+              to the API. My work brings together React, Python, Django, and
+              practical database design to solve real problems.
             </p>
 
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start mb-8">
+            <div className="flex flex-wrap gap-3 justify-center md:justify-start mb-8">
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3.5 rounded-xl font-bold transition-all duration-300 hover:-translate-y-0.5"
               >
-                View Projects <FaArrowRight className="text-sm" />
+                Explore my work <FaArrowRight className="text-sm" />
               </Link>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={resume}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
-                >
-                  View Resume
-                </a>
-                <a
-                  href={resume}
-                  download="Md-Shawon-Sikdar-Resume.pdf"
-                  className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105"
-                >
-                  <FaDownload /> Download Resume
-                </a>
-              </div>
+              <a
+                href={resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] text-white hover:border-indigo-400/60 hover:text-indigo-300 px-6 py-3.5 rounded-xl font-bold transition-all duration-300"
+              >
+                View Resume <FaArrowRight className="text-xs" />
+              </a>
             </div>
 
             <div className="flex gap-4 justify-center md:justify-start text-xl">
@@ -174,7 +170,7 @@ const Home = () => {
                 href="https://github.com/mdshawon63"
                 target="_blank"
                 rel="noreferrer"
-                className="w-11 h-11 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-indigo-500 hover:text-white transition-all duration-300 hover:scale-110"
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-indigo-500 hover:text-white transition-all duration-300 hover:-translate-y-1"
               >
                 <FaGithub />
               </a>
@@ -182,7 +178,7 @@ const Home = () => {
                 href="https://www.linkedin.com/in/mohammad-shawon-sikdar-b67098388/"
                 target="_blank"
                 rel="noreferrer"
-                className="w-11 h-11 flex items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-indigo-500 hover:text-white transition-all duration-300 hover:scale-110"
+                className="w-11 h-11 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-indigo-500 hover:text-white transition-all duration-300 hover:-translate-y-1"
               >
                 <FaLinkedin />
               </a>
@@ -195,19 +191,28 @@ const Home = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="order-1 md:order-2 flex justify-center"
           >
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-indigo-500 blur-3xl opacity-30 animate-pulse"></div>
+            <div className="relative w-64 sm:w-80 md:w-[22rem]">
+              <div className="absolute -inset-8 rounded-full bg-indigo-500/15 blur-3xl"></div>
+              <div className="hero-photo-frame relative aspect-[4/5] rounded-[2rem] p-2">
               <img
                 src={profile}
                 alt="Md Shawon Sikdar"
-                className="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-indigo-500 shadow-2xl shadow-indigo-500/30"
+                className="h-full w-full object-cover rounded-[1.55rem] border border-white/20"
               />
+              </div>
+              <div className="absolute -bottom-5 -left-7 rounded-2xl border border-white/10 bg-slate-800/95 px-5 py-4 shadow-xl backdrop-blur">
+                <p className="text-xs uppercase tracking-[0.16em] text-slate-400">
+                  Focused on
+                </p>
+                <p className="mt-1 font-bold text-white">
+                  Full-stack development
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ================= ABOUT PREVIEW ================= */}
       <section className="max-w-6xl mx-auto px-4 py-16">
         <SectionReveal>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
@@ -261,7 +266,6 @@ const Home = () => {
         </SectionReveal>
       </section>
 
-      {/* ================= SKILLS PREVIEW ================= */}
       <section className="max-w-6xl mx-auto px-4 py-16">
         <SectionReveal>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
@@ -311,7 +315,63 @@ const Home = () => {
         </SectionReveal>
       </section>
 
-      {/* ================= PROJECTS PREVIEW ================= */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <SectionReveal>
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-indigo-400">
+              Academic background
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold">
+              My <span className="text-indigo-400">Education</span>
+            </h2>
+          </div>
+        </SectionReveal>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {education.map((item, index) => (
+            <SectionReveal key={item.level} delay={index * 0.1}>
+              <article className="h-full rounded-2xl border border-slate-700 bg-slate-800 p-6 transition-colors hover:border-indigo-500/70">
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/15 text-xl text-indigo-400">
+                    <FaGraduationCap />
+                  </span>
+                  <span className="rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300">
+                    {item.period}
+                  </span>
+                </div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+                  {item.level}
+                </p>
+                <h3 className="text-lg font-bold leading-snug text-white">
+                  {item.title}
+                </h3>
+                {item.institution && (
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    {item.institution}
+                  </p>
+                )}
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  {[item.subject, item.result, item.status]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </article>
+            </SectionReveal>
+          ))}
+        </div>
+
+        <SectionReveal delay={0.2}>
+          <div className="mt-10 text-center">
+            <Link
+              to="/education"
+              className="inline-flex items-center gap-2 border border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300"
+            >
+              View Education Timeline <FaArrowRight className="text-sm" />
+            </Link>
+          </div>
+        </SectionReveal>
+      </section>
+
       <section className="max-w-6xl mx-auto px-4 py-16">
         <SectionReveal>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
@@ -321,7 +381,9 @@ const Home = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+            <div key={p.title} className={i >= 3 ? "hidden lg:block" : ""}>
+              <ProjectCard project={p} index={i} />
+            </div>
           ))}
         </div>
 
@@ -337,7 +399,6 @@ const Home = () => {
         </SectionReveal>
       </section>
 
-      {/* ================= TRAINING PREVIEW ================= */}
       <section className="max-w-6xl mx-auto px-4 py-16">
         <SectionReveal>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
@@ -373,7 +434,6 @@ const Home = () => {
         </SectionReveal>
       </section>
 
-      {/* ================= CONTACT PREVIEW ================= */}
       <section className="max-w-6xl mx-auto px-4 py-16 md:py-20">
         <SectionReveal>
           <div className="mb-12 text-center">

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const links = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
+  { name: "Education", path: "/education" },
   { name: "Skills", path: "/skills" },
   { name: "Projects", path: "/projects" },
   { name: "Training", path: "/training" },
@@ -16,21 +17,19 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-slate-900/85 backdrop-blur-xl border-b border-white/5">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="text-2xl font-bold text-indigo-400">
-          SHAWON<span className="text-white"></span>
+        <Link to="/" className="text-xl font-extrabold tracking-[0.12em] text-white">
+          SHAWON
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-7">
           {links.map((link) => (
             <li key={link.name}>
               <NavLink
                 to={link.path}
                 className={({ isActive }) =>
-                  `relative font-medium transition-colors duration-300 py-1 ${
+                  `relative text-sm font-semibold transition-colors duration-300 py-1 ${
                     isActive
                       ? "text-indigo-400"
                       : "text-slate-300 hover:text-indigo-400"
@@ -54,7 +53,6 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden text-2xl text-indigo-400 focus:outline-none"
@@ -64,7 +62,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.ul

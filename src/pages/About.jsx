@@ -11,14 +11,12 @@ import SectionReveal from "../components/SectionReveal";
 const About = () => {
   return (
     <section className="max-w-6xl mx-auto px-4 py-16">
-      {/* Title */}
       <SectionReveal>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           About <span className="text-indigo-400">Me</span>
         </h2>
       </SectionReveal>
 
-      {/* Bio card */}
       <SectionReveal delay={0.1}>
         <div className="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 mb-8">
           <div className="flex items-center gap-3 mb-4">
@@ -70,7 +68,6 @@ const About = () => {
         </div>
       </SectionReveal>
 
-      {/* Personal info card */}
       <SectionReveal delay={0.15}>
         <div className="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 space-y-5">
           <h3 className="text-2xl font-semibold text-indigo-400 mb-2">
