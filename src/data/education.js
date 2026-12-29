@@ -4,7 +4,7 @@ export const education = [
     title: "AMIE in Computer Science & Engineering",
     institution: "The Institution of Engineers, Bangladesh (IEB), Dhaka",
     subject: "Currently in 1st semester, Section A",
-    period: "Admitted August 2026",
+    period: "2026",
     status: "Ongoing",
     result: null,
   },
